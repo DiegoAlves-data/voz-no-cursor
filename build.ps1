@@ -13,7 +13,7 @@ foreach ($entry in @{'en-es-it-pt.tzf.gz'='modelo.tzf'; 'silero_vad.onnx.gz'='si
 }
 Invoke-WebRequest "$base/LICENSE" -OutFile portable/LICENSE-TinyASR.txt
 Invoke-WebRequest 'https://raw.githubusercontent.com/snakers4/silero-vad/master/LICENSE' -OutFile portable/LICENSE-Silero.txt
-Copy-Item target/release/voz-no-cursor.exe,README.md,LICENSE,Iniciar.cmd,Enviar-ao-Codex.cmd portable/
+Copy-Item target/release/voz-no-cursor.exe,README.md,LICENSE,Iniciar.cmd,Enviar-ao-Codex.cmd,Criar-atalhos.vbs portable/
 ./portable/voz-no-cursor.exe --self-test
 if ($LASTEXITCODE) { throw 'Falha no autoteste' }
 Compress-Archive -Path portable/* -Force -DestinationPath Voz-no-Cursor-Windows-x64.zip

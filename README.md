@@ -6,8 +6,8 @@ Ditado local em português para Windows 10/11 x64 com TinyASR. O pacote portáti
 
 1. Baixe o ZIP na [página de versões](https://github.com/DiegoAlves-data/voz-no-cursor/releases/latest) e extraia **todos os arquivos** para uma pasta sua.
 2. Abra **Iniciar.cmd**. Aguarde a mensagem “Pronto”. Pode minimizar a janela.
-3. Clique no campo de texto desejado. Pressione **Ctrl+Alt+D** uma vez, fale e faça pausas entre frases. A janela do programa mostra as hipóteses do modelo. Os trechos confirmados entram no campo em foco.
-4. Pressione **Ctrl+Alt+D** novamente para concluir a última frase. O envio da mensagem fica a seu critério. Feche a janela do programa para sair.
+3. Clique no campo de texto desejado. Pressione **Ctrl+Espaço** uma vez, fale e faça pausas entre frases. A janela do programa mostra as hipóteses do modelo. Os trechos confirmados entram no campo em foco.
+4. Pressione **Ctrl+Espaço** novamente para concluir a última frase. O envio da mensagem fica a seu critério. Feche a janela do programa para sair.
 
 Para ditar para o G4 OS ou o Codex, coloque o cursor no chat correspondente. O reconhecimento acontece no computador. O aplicativo de destino recebe texto como entrada de teclado. Também é possível ditar no prompt interativo do Codex CLI. O programa não registra áudio em disco e não solicita credenciais desses serviços.
 
@@ -18,6 +18,8 @@ O Windows precisa permitir acesso ao microfone para aplicativos de desktop. Apli
 O pacote dispensa instalação e elevação. Políticas da organização para executar programas portáteis continuam aplicáveis.
 
 ## Desenvolvimento
+
+Para recriar os atalhos depois de mover a pasta, execute **Criar-atalhos.vbs** no pacote extraído. O script aponta a Área de Trabalho e o menu Iniciar para a nova cópia. Para fixar, abra o menu de contexto do atalho e escolha **Fixar na barra de tarefas**.
 
 O script `build.ps1` compila com Rust para Windows x64, empacota o modelo português e o detector de voz e executa um teste offline com áudio silencioso. Para executar o binário compilado, mantenha `modelo.tzf` e `silero.onnx` ao lado dele. Use `--self-test` para conferir o carregamento do modelo sem microfone.
 

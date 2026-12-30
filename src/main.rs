@@ -102,7 +102,7 @@ fn record(models: &Models) -> Result<()> {
         }
     };
     stream.play()?;
-    println!("Ouvindo… Ctrl+Alt+D para concluir.");
+    println!("Ouvindo… Ctrl+Espaço para concluir.");
     loop {
         if focus() != target { active_target.set(false); }
         if let Ok(e) = er.try_recv() { return Err(e.into()); }
@@ -128,7 +128,7 @@ fn run() -> Result<()> {
         let mut folder = String::new();
         io::stdin().read_line(&mut folder)?;
         let project = std::fs::canonicalize(folder.trim().trim_matches('"'))?;
-        println!("Com o ditado aberto, pressione Ctrl+Alt+D, dite a tarefa, conclua com o mesmo atalho e pressione Enter.");
+        println!("Com o ditado aberto, pressione Ctrl+Espaço, dite a tarefa, conclua com o mesmo atalho e pressione Enter.");
         let mut task = String::new();
         io::stdin().read_line(&mut task)?;
         if task.trim().is_empty() { return Ok(()); }
@@ -168,11 +168,11 @@ fn run() -> Result<()> {
         println!("Modelo e sessão PT verificados.");
         return Ok(());
     }
-    if unsafe { RegisterHotKey(std::ptr::null_mut(), 1, MOD_CONTROL | MOD_ALT | MOD_NOREPEAT, 'D' as u32) } == 0 {
-        return Err("Ctrl+Alt+D já está em uso. Feche a outra instância ou libere o atalho.".into());
+    if unsafe { RegisterHotKey(std::ptr::null_mut(), 1, MOD_CONTROL | MOD_NOREPEAT, VK_SPACE as u32) } == 0 {
+        return Err("Ctrl+Espaço já está em uso. Feche a outra instância ou libere o atalho.".into());
     }
     loop {
-        println!("Pronto. Posicione o cursor e pressione Ctrl+Alt+D.");
+        println!("Pronto. Posicione o cursor e pressione Ctrl+Espaço.");
         while !hotkey() { thread::sleep(Duration::from_millis(25)); }
         if let Err(e) = record(&models) { eprintln!("Ditado interrompido: {e}"); }
     }
