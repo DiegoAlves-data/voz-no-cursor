@@ -1,0 +1,10 @@
+[package]
+name = "voz-no-cursor"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+cpal = "0.15.3"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility"] }
